@@ -1,0 +1,4 @@
+# 在 payload 下每行加一条，不要再写 ,DIRECT。
+# DOMAIN-SUFFIX 同时匹配域名本身和它的子域名。
+payload:
+  - DOMAIN-SUFFIX,bjut.edu.cn

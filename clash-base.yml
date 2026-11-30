@@ -1,0 +1,98 @@
+# Clash/Mihomo fetches these live lists without expanding them into each subscription.
+port: 7890
+socks-port: 7891
+allow-lan: true
+mode: rule
+log-level: info
+external-controller: 127.0.0.1:9090
+rule-providers:
+  personal-direct:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/3160696/clash-rules-personal/main/custom/direct.yml
+    interval: 300
+  loyalsoldier-applications:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/applications.txt
+    interval: 86400
+  loyalsoldier-private:
+    type: http
+    behavior: domain
+    format: yaml
+    url: https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/private.txt
+    interval: 86400
+  loyalsoldier-reject:
+    type: http
+    behavior: domain
+    format: yaml
+    url: https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/reject.txt
+    interval: 86400
+  loyalsoldier-icloud:
+    type: http
+    behavior: domain
+    format: yaml
+    url: https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/icloud.txt
+    interval: 86400
+  loyalsoldier-apple:
+    type: http
+    behavior: domain
+    format: yaml
+    url: https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/apple.txt
+    interval: 86400
+  loyalsoldier-google:
+    type: http
+    behavior: domain
+    format: yaml
+    url: https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/google.txt
+    interval: 86400
+  loyalsoldier-proxy:
+    type: http
+    behavior: domain
+    format: yaml
+    url: https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/proxy.txt
+    interval: 86400
+  loyalsoldier-direct:
+    type: http
+    behavior: domain
+    format: yaml
+    url: https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/direct.txt
+    interval: 86400
+  loyalsoldier-lancidr:
+    type: http
+    behavior: ipcidr
+    format: yaml
+    url: https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/lancidr.txt
+    interval: 86400
+  loyalsoldier-cncidr:
+    type: http
+    behavior: ipcidr
+    format: yaml
+    url: https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/cncidr.txt
+    interval: 86400
+  loyalsoldier-telegramcidr:
+    type: http
+    behavior: ipcidr
+    format: yaml
+    url: https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/telegramcidr.txt
+    interval: 86400
+rules:
+- RULE-SET,personal-direct,DIRECT
+- RULE-SET,loyalsoldier-applications,🎯 全球直连
+- DOMAIN,clash.razord.top,🎯 全球直连
+- DOMAIN,yacd.haishan.me,🎯 全球直连
+- RULE-SET,loyalsoldier-private,🎯 全球直连
+- RULE-SET,loyalsoldier-reject,🛑 全球拦截
+- RULE-SET,loyalsoldier-icloud,🎯 全球直连
+- RULE-SET,loyalsoldier-apple,🎯 全球直连
+- RULE-SET,loyalsoldier-google,🚀 节点选择
+- RULE-SET,loyalsoldier-proxy,🚀 节点选择
+- RULE-SET,loyalsoldier-direct,🎯 全球直连
+- RULE-SET,loyalsoldier-lancidr,🎯 全球直连
+- RULE-SET,loyalsoldier-cncidr,🎯 全球直连
+- RULE-SET,loyalsoldier-telegramcidr,🚀 节点选择
+- GEOIP,LAN,🎯 全球直连
+- GEOIP,CN,🎯 全球直连
+- MATCH,🐟 漏网之鱼
