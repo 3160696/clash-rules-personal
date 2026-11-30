@@ -1,0 +1,3 @@
+# 一行一条。由 subconfig.ini 指定走 DIRECT；每行不要再写 ,DIRECT。
+# DOMAIN-SUFFIX 匹配域名本身和它的所有子域名。
+DOMAIN-SUFFIX,bjut.edu.cn
