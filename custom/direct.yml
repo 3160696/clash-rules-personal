@@ -3,3 +3,5 @@
 payload:
   - DOMAIN-SUFFIX,bjut.edu.cn
   - DOMAIN,www.msftconnecttest.com
+  - DOMAIN,zhuanyeke-cms.neibu.koolearn.com
+  - DOMAIN-SUFFIX,xdf.cn
